@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+:root {
+	color-scheme: dark;
+	font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	background-color: #020617;
+	color: #f8fafc;
+	-webkit-font-smoothing: antialiased;
+}
+
+.disco-stage {
+	position: relative;
+	overflow: hidden;
+	background-color: #050505;
+	isolation: isolate;
+}
+
+.disco-stage::before,
+.disco-stage::after {
+	content: "";
+	position: absolute;
+	inset: -40%;
+	background: conic-gradient(
+		from 45deg,
+		rgba(249, 115, 22, 0.75),
+		rgba(250, 204, 21, 0.6),
+		rgba(34, 211, 238, 0.8),
+		rgba(236, 72, 153, 0.8),
+		rgba(168, 85, 247, 0.7),
+		rgba(249, 115, 22, 0.75)
+	);
+	animation: disco-spin var(--speed, 32s) linear infinite;
+	mix-blend-mode: screen;
+	filter: blur(90px) saturate(140%);
+}
+
+.disco-stage::after {
+	animation-direction: reverse;
+	animation-duration: 42s;
+	opacity: 0.5;
+}
+
+.disco-grid {
+	position: absolute;
+	inset: 0;
+	background-image: linear-gradient(
+			rgba(255, 255, 255, 0.05) 1px,
+			transparent 1px
+		),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+	background-size: 60px 60px;
+	pointer-events: none;
+	mix-blend-mode: overlay;
+	opacity: 0.65;
+}
+
+@keyframes disco-spin {
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+.confetti-container {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	overflow: hidden;
+	z-index: 10;
+}
+
+.confetti-piece {
+	position: absolute;
+	top: -12vh;
+	transform-origin: center;
+	animation-name: confetti-fall;
+	animation-timing-function: linear;
+	animation-fill-mode: forwards;
+	--drift: 0vw;
+	--rotate-start: 0deg;
+	--rotate-end: 720deg;
+}
+
+@keyframes confetti-fall {
+	0% {
+		transform: translate3d(0, -120vh, 0) rotate(var(--rotate-start));
+	}
+	100% {
+		transform: translate3d(var(--drift), 120vh, 0) rotate(var(--rotate-end));
+	}
+}
